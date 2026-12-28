@@ -15,6 +15,7 @@ with an error instead. Only python3 is needed.
 """
 
 import codecs
+import ctypes
 import errno
 import fcntl
 import json
@@ -728,6 +729,11 @@ def spawn(command, cols, rows):
             os.close(master)
             os.setsid()
             fcntl.ioctl(slave, termios.TIOCSCTTY, 0)
+            try:
+                # Kill the command even if this driver is killed without a chance to clean up.
+                ctypes.CDLL(None).prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG
+            except Exception:
+                pass
             os.dup2(slave, 0)
             os.dup2(slave, 1)
             os.dup2(slave, 2)

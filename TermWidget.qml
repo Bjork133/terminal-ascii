@@ -47,17 +47,17 @@ Widget {
 
     Component.onCompleted: {
         root.resetGrid();
-        if (root.wantRun) root.startProcess();
+        if (root.wantRun) restartTimer.restart();
     }
 
     onCommandChanged: root.scheduleRestart()
     onColumnsChanged: root.scheduleRestart()
     onRowsChanged: root.scheduleRestart()
-    onAllowedChanged: if (!root.allowed) root.stopProcess()
     onWantRunChanged: {
         if (root.wantRun) {
-            if (!root.runner) root.startProcess();
+            restartTimer.restart();
         } else {
+            restartTimer.stop();
             root.stopProcess();
         }
     }
@@ -90,7 +90,6 @@ Widget {
         const old = root.runner;
         root.runner = null;
         old.running = false;
-        old.destroy();
     }
 
     Timer {
@@ -111,7 +110,9 @@ Widget {
                 String(root.columns), String(root.rows), root.command
             ]
             stdout: SplitParser {
-                onRead: line => root.consume(line)
+                onRead: line => {
+                    if (root.runner === runner) root.consume(line);
+                }
             }
             stderr: SplitParser {
                 onRead: line => {
@@ -119,9 +120,10 @@ Widget {
                 }
             }
             onExited: (exitCode, exitStatus) => {
-                if (root.runner !== runner) return;
-                root.runner = null;
+                const current = root.runner === runner;
+                if (current) root.runner = null;
                 runner.destroy();
+                if (!current) return;
                 if (root.status === "error" || root.status === "done" || !root.wantRun) return;
                 root.status = "error";
                 root.errorCode = exitCode === 127 ? "no_python" : "driver";
@@ -311,7 +313,7 @@ Widget {
         const cols = Math.max(1, root.columns);
         const rws = Math.max(1, root.rows);
         if (root.width <= 0 || root.height <= 0) return 10;
-        return Math.max(1, Math.min(root.width / cols / root.advanceRatio, root.height / rws / root.heightRatio));
+        return Math.max(1, Math.floor(Math.min(root.width / cols / root.advanceRatio, root.height / rws / root.heightRatio)));
     }
     readonly property real cellW: root.fontPx * root.advanceRatio
     readonly property real cellH: root.fontPx * root.heightRatio
