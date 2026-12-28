@@ -48,7 +48,7 @@ The characters scale to fit the widget. Changing the grid restarts the command.
   again.
 - Commands that keep running and animating (like `cmatrix` or `lavat`) run until the widget
   is hidden, removed or the shell restarts.
-- While the widget is hidden or drawn as a small preview, it does not run.
+- While the widget is hidden, being edited or drawn as a small preview, it does not run.
 - The terminal parser supports cursor movement, clearing, scrolling, the alternate screen,
   insert/delete, bold/italic/underline/reverse/strike and 16/256/true colours. The basic 16
   ANSI colours follow the theme; 256 and true colours are drawn as they are.

@@ -30,7 +30,7 @@ Widget {
     readonly property string fontFamily: palette && palette.fontFamily ? palette.fontFamily : "monospace"
     readonly property bool allowed: plugin !== null && plugin.permissions.has("exec")
     readonly property string trimmed: command.trim()
-    readonly property bool wantRun: visible && !previewMode && allowed && trimmed !== ""
+    readonly property bool wantRun: visible && !previewMode && !editing && allowed && trimmed !== ""
     readonly property bool placeholder: previewMode || trimmed === "" || !allowed || status === "error"
     readonly property bool canRestart: status === "error" && !previewMode && !editing && allowed && trimmed !== ""
     readonly property var ansiNames: [
