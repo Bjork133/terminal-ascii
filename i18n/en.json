@@ -1,0 +1,19 @@
+{
+  "name": "Terminal ASCII",
+  "description": "Runs a terminal command and plays its output as a live ASCII animation on the desktop. Needs python3.",
+  "command": "Command",
+  "command_desc": "Runs in a terminal of the chosen size, for example lavat, cmatrix or sl",
+  "columns": "Columns",
+  "columns_desc": "Width of the terminal in characters",
+  "rows": "Rows",
+  "rows_desc": "Height of the terminal in characters",
+  "hint": "Set a command in the widget settings",
+  "click_restart": "Click to run it again",
+  "err_not_found": "Command not found",
+  "err_failed": "The command failed",
+  "err_static": "This is not an animation",
+  "err_static_desc": "The command ended without changing the screen over time",
+  "err_no_python": "python3 is not installed",
+  "err_driver": "The command could not be started",
+  "err_no_permission": "Running programs is switched off for this plugin in Settings → Plugins"
+}
